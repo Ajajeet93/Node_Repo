@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+             <meta http-equiv="X-UA-Compatible" content="ie=edge">
+                         <title>Web Soclet</title>
+</head>
+<body>
+            <h1>Hello from Socket</h1>
+
+            <input type="text" id="input_msg">
+            <button id="send_msg">Send Msg</button>
+            <div id="show_msg"></div>
+            <script src="/socket.io/socket.io.js"></script>
+            <script>
+                const socket = io();
+                const btn = document.getElementById("send_msg")
+                const msg = document.getElementById("input_msg")
+                const show_msg = document.getElementById("show_msg")
+                socket.on("msg",(msg)=>{
+                    console.log(msg)
+                    const p = document.createElement('p');
+                    p.innerText = msg
+                    show_msg.appendChild(p)
+                })
+
+                btn.addEventListener("click", (e)=>{
+                    const m = msg.value;
+                    socket.emit("user-msg", m);
+                })
+            </script>
+</body>
+</html>
